@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUR AI DRAMA STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101525;color:white;font-family:Arial,sans-serif;padding:18px}
+h1{color:#55c9ff;text-align:center}
+p{color:#b9c5d8}
+.card{background:#1c263b;padding:17px;border-radius:14px;margin:15px 0}
+label{display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #52617b;background:#101525;color:white;font-size:16px}
+button{width:100%;padding:14px;background:#087eeb;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold;margin-top:15px}
+.result{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.small{font-size:12px;color:#9baac1;text-align:center}
+</style>
+</head>
+<body>
+<h1>🎬 NUR AI DRAMA STUDIO</h1>
+<p class="small">Studio pembuat cerita dan storyboard drama otomatis</p>
+
+<div class="card">
+<h3>BUAT CERITA DRAMA</h3>
+<label>Judul cerita</label>
+<input id="judul" placeholder="Contoh: Cinta dan Pengkhianatan">
+
+<label>Tema drama</label>
+<select id="tema">
+<option>Drama keluarga</option>
+<option>Romantis</option>
+<option>Horor</option>
+<option>Komedi</option>
+<option>Petualangan</option>
+<option>Persahabatan</option>
+<option>Islami</option>
+</select>
+
+<label>Jumlah karakter</label>
+<select id="tokoh">
+<option>2 karakter</option>
+<option>3 karakter</option>
+<option>4 karakter</option>
+<option>5 karakter</option>
+</select>
+
+<label>Durasi cerita (menit)</label>
+<select id="durasi">
+<option value="1">1 menit</option>
+<option value="5">5 menit</option>
+<option value="10">10 menit</option>
+<option value="20">20 menit</option>
+<option value="30">30 menit</option>
+<option value="60">60 menit</option>
+<option value="120">120 menit</option>
+</select>
+
+<label>Deskripsi cerita</label>
+<textarea id="cerita" rows="4" placeholder="Tuliskan gambaran cerita yang kamu inginkan..."></textarea>
+
+<button onclick="buatDrama()">✨ BUAT DRAMA</button>
+</div>
+
+<div class="card">
+<h3>HASIL STORYBOARD</h3>
+<div id="hasil" class="result">Hasil cerita akan muncul di sini...</div>
+<button onclick="salin()">📋 SALIN HASIL</button>
+</div>
+
+<p class="small">NUR AI DRAMA STUDIO • Versi 1.0</p>
+
+<script>
+function buatDrama(){
+let judul=document.getElementById("judul").value.trim()||"Drama Tanpa Judul";
+let tema=document.getElementById("tema").value;
+let tokoh=document.getElementById("tokoh").value;
+let menit=Number(document.getElementById("durasi").value);
+let cerita=document.getElementById("cerita").value.trim()||"Konflik kehidupan dan perjuangan manusia.";
+let jumlah=menit*6;
+let nama=["Andi","Sinta","Budi","Rina","Doni"];
+let hasil="🎬 NUR AI DRAMA STUDIO\n";
+hasil+="JUDUL: "+judul+"\nTEMA: "+tema+"\nKARAKTER: "+tokoh+"\nDURASI: "+menit+" MENIT\n\n";
+hasil+="SINOPSIS:\n"+cerita+"\n\n";
+hasil+="STORYBOARD DAN NARASI:\n\n";
+for(let i=0;i<jumlah;i++){
+let awal=i*10;
+let akhir=awal+10;
+let tokoh1=nama[i%nama.length];
+let tokoh2=nama[(i+1)%nama.length];
+hasil+="SCENE "+(i+1)+" | "+awal+"-"+akhir+" DETIK\n";
+hasil+="Lokasi: Sesuaikan dengan alur cerita.\n";
+hasil+="Visual: "+cerita+"\n";
+hasil+="Karakter: "+tokoh1+" dan "+tokoh2+"\n";
+hasil+="Ekspresi: "+(i%2===0?"Serius dan penuh emosi.":"Terkejut dan penasaran.")+"\n";
+hasil+="Dialog "+tokoh1+": "+(i===0?"Aku harus mencari tahu apa yang sebenarnya terjadi!":"Aku tidak akan menyerah menghadapi semua ini!")+"\n";
+hasil+="Dialog "+tokoh2+": "+(i%2===0?"Apa yang sebenarnya kamu sembunyikan?":"Kita harus menghadapi masalah ini bersama!")+"\n";
+hasil+="Kamera: "+(i%3===0?"Wide shot":"Medium shot dan close-up wajah")+"\n";
+hasil+="Gerakan: Karakter bergerak sesuai dialog dan situasi.\n";
+hasil+="Musik: "+(tema==="Horor"?"Musik misterius dan menegangkan.":tema==="Komedi"?"Musik ringan dan lucu.":"Musik sinematik emosional.")+"\n";
+hasil+="Efek suara: Suasana lokasi dan suara langkah kaki.\n";
+hasil+="PROMPT VIDEO AI: Animasi 3D realistis, "+tema+", ekspresi wajah detail, gerakan karakter natural, cinematic lighting, kualitas tinggi.\n\n";
+}
+hasil+="CATATAN: Ini adalah rancangan awal yang dapat dikembangkan menjadi cerita lengkap.";
+document.getElementById("hasil").textContent=hasil;
+}
+function salin(){
+let teks=document.getElementById("hasil").textContent;
+if(!teks||teks.includes("akan muncul")){
+alert("Buat drama terlebih dahulu.");
+return;
+}
+if(navigator.clipboard){
+navigator.clipboard.writeText(teks).then(()=>alert("Hasil berhasil disalin!")).catch(()=>alert("Silakan salin hasil secara manual."));
+}else{alert("Silakan salin hasil secara manual.");}
+}
+</script>
+</body>
+  </html>
+  
